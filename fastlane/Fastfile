@@ -1,0 +1,89 @@
+require "shellwords"
+
+default_platform(:mac)
+
+VERSION_XCCONFIG = File.expand_path("../Version.xcconfig", __dir__)
+PROJECT = File.expand_path("../Transcribe.xcodeproj", __dir__)
+BUILD_DIR = File.expand_path("../build/macOS", __dir__)
+
+# CI has no logged-in Apple ID or Xcode account, so it authenticates with an App Store Connect API key
+ASC_KEY_PATH = ENV["ASC_KEY_PATH"]
+
+before_all do
+  setup_ci if is_ci
+  if ASC_KEY_PATH
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ASC_KEY_PATH
+    )
+  end
+end
+
+def xcodebuild_args
+  args = ["-allowProvisioningUpdates"]
+  if ASC_KEY_PATH
+    args += [
+      "-authenticationKeyPath", ASC_KEY_PATH,
+      "-authenticationKeyID", ENV.fetch("ASC_KEY_ID"),
+      "-authenticationKeyIssuerID", ENV.fetch("ASC_ISSUER_ID")
+    ]
+  end
+  args.shelljoin
+end
+
+# CI runners start with an empty keychain, so without this Xcode creates a new development certificate on every run.
+# Xcode still manages profiles; match only carries the certificate's private key between runs.
+# The certificates repo renews it on its own schedule.
+MATCH_OPTIONS = {
+  git_url: "git@github.com:cprecioso/appstore-certificates.git",
+  git_branch: "main",
+  type: "development",
+  skip_provisioning_profiles: true
+}
+
+APP_STORE_EXPORT_OPTIONS = {
+  method: "app-store-connect",
+  destination: "export",
+  signingStyle: "automatic",
+  uploadSymbols: true,
+  # bump_build_number owns the build number
+  manageAppVersionAndBuildNumber: false
+}.freeze
+
+platform :mac do
+  desc "Set the build number to one above the latest TestFlight build"
+  lane :bump_build_number do
+    latest = latest_testflight_build_number(platform: "osx", initial_build_number: 0).to_i
+    update_xcconfig_value(path: VERSION_XCCONFIG, name: "CURRENT_PROJECT_VERSION", value: (latest + 1).to_s)
+  end
+
+  # gym can't read the Xcode 27 project.xcproj format, so call xcodebuild directly
+  # https://github.com/CocoaPods/Xcodeproj/issues/1052
+  desc "Archive and export an App Store .pkg"
+  lane :build do
+    sh("rm", "-rf", BUILD_DIR)
+    match(**MATCH_OPTIONS, readonly: true) if is_ci
+    xcarchive(
+      project: PROJECT,
+      scheme: "Transcribe",
+      configuration: "Release",
+      destination: "generic/platform=macOS",
+      archive_path: File.join(BUILD_DIR, "Transcribe.xcarchive"),
+      xcargs: xcodebuild_args
+    )
+    xcexport(
+      export_path: BUILD_DIR,
+      # xcexport mutates the hash it's given
+      export_options_plist: APP_STORE_EXPORT_OPTIONS.dup,
+      xcargs: xcodebuild_args
+    )
+    File.join(BUILD_DIR, "Transcribe.pkg")
+  end
+
+  desc "Push a new beta build to TestFlight"
+  lane :beta do
+    bump_build_number
+    upload_to_testflight(pkg: build, app_platform: "osx", skip_waiting_for_build_processing: is_ci)
+  end
+end

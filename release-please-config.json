@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "simple",
+  "bump-minor-pre-major": true,
+  "bootstrap-sha": "a625b3038f33be1777a2524380b9218a0630167d",
+  "packages": {
+    ".": {
+      "extra-files": ["Version.xcconfig"]
+    }
+  }
+}

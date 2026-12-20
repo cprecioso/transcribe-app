@@ -1,0 +1,33 @@
+[deps.bundler]
+auto = true
+sources = ["Gemfile", "Gemfile.lock", "fastlane/Pluginfile"]
+
+[shell_alias]
+fastlane = "bundle exec fastlane"
+
+[settings]
+experimental = true
+idiomatic_version_file_enable_tools = ["ruby"]
+
+# On CI (no signing certificates) everything is signed to run locally
+[tasks.test]
+description = "Unit tests, hosted in the app"
+run = """
+rm -rf build/results/TranscribeTests.xcresult
+xcodebuild test -project Transcribe.xcodeproj -scheme Transcribe \
+  -destination "platform=macOS" \
+  -derivedDataPath build/DerivedData -resultBundlePath build/results/TranscribeTests.xcresult \
+  ${CI:+CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=}
+"""
+
+[tasks.bump_build_number]
+description = "Set the build number to one above the latest TestFlight build"
+run = "bundle exec fastlane mac bump_build_number"
+
+[tasks.build]
+description = "Archive and export an App Store .pkg"
+run = "bundle exec fastlane mac build"
+
+[tasks.beta]
+description = "Push a new beta build to TestFlight"
+run = "bundle exec fastlane mac beta"
