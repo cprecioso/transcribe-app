@@ -1,0 +1,22 @@
+Abre un archivo de audio y obtén su transcripción. Eso es todo lo que hace la app.
+
+La transcripción empieza en cuanto abres el archivo y se hace por completo en tu Mac. Tus grabaciones no se suben a ningún sitio.
+
+LEE MIENTRAS ESCUCHAS
+• Reproduce el audio y verás resaltada cada palabra a medida que se pronuncia.
+• Haz clic en cualquier palabra para ir a ese momento.
+• Muévete por la grabación y la transcripción te sigue.
+
+ELIGE EL IDIOMA
+• Transcribe en más de 20 idiomas, como español, inglés, francés, alemán, italiano, portugués, chino, japonés y coreano.
+• Define tu idioma por omisión o cámbialo solo para un archivo.
+
+LLÉVATELA
+• Copia la transcripción.
+• Guárdala como texto o como subtítulos SRT con sus tiempos.
+
+Funciona con los formatos de audio más habituales, como MP3, M4A, WAV, FLAC y Ogg.
+
+Sin cuentas, sin suscripciones y sin rastreo.
+
+La primera vez que uses un idioma, puede que macOS tenga que descargarlo de Apple, para lo que necesitas conexión a internet. La precisión depende de la grabación y del idioma.

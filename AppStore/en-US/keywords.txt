@@ -1,0 +1,1 @@
+transcription,transcript,speech,voice,recording,subtitles,srt,interview,notes,memo,mp3,m4a,ogg

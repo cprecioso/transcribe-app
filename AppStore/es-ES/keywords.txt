@@ -1,0 +1,1 @@
+transcripción,transcriptor,voz,grabación,subtítulos,srt,entrevista,notas,dictado,mp3,m4a,ogg

@@ -1,0 +1,3 @@
+The app transcribes audio files on-device with Apple's Speech framework (SpeechAnalyzer). There is no account or sign-in.
+
+To test: choose File > Open, pick any audio file with speech, and choose its language in the menu at the bottom left of the window. The first time a language is used, macOS may download its speech model, so an internet connection is needed. Press Space or the play button to hear the audio with each word highlighted, and click a word to jump to it.

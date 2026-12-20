@@ -1,0 +1,22 @@
+Open an audio file and get its transcript. That's the whole app.
+
+Transcription starts as soon as you open a file and runs entirely on your Mac. Your recordings are never uploaded.
+
+READ ALONG
+• Play the audio and see each word highlighted as it's spoken.
+• Click any word to jump to that moment.
+• Drag through the recording and the transcript follows.
+
+CHOOSE THE LANGUAGE
+• Transcribe in more than 20 languages, including English, Spanish, French, German, Italian, Portuguese, Chinese, Japanese and Korean.
+• Set your default language, or change it for a single file.
+
+TAKE IT WITH YOU
+• Copy the transcript.
+• Save it as plain text, or as SRT subtitles with timings.
+
+Works with common audio formats, including MP3, M4A, WAV, FLAC and Ogg.
+
+No account, no subscription, no tracking.
+
+The first time you use a language, macOS may need to download it from Apple, which requires an internet connection. Accuracy depends on the recording and the language.

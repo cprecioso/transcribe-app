@@ -1,0 +1,1 @@
+Abre una grabación, obtén su transcripción y léela mientras suena. Todo ocurre en tu Mac.
